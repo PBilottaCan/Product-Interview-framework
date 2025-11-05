@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { useFramework } from "./FrameworkContext";
 import { Upload, X, Image as ImageIcon, Package, DollarSign, Hash, Ruler, Weight, RefreshCw } from "lucide-react";
-import heic2any from "heic2any";
 
 interface UploadEvent {
   id: string;
@@ -72,6 +71,8 @@ export default function ProductAdminPanel() {
         
         const conversionStartTime = performance.now();
         try {
+          // Dynamically import heic2any only when needed (client-side only)
+          const heic2any = (await import('heic2any')).default;
           const convertedBlob = await heic2any({
             blob: file,
             toType: 'image/jpeg',

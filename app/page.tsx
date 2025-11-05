@@ -5,6 +5,9 @@ import FrameworkContent from "@/components/FrameworkContent";
 import { FrameworkProvider } from "@/components/FrameworkContext";
 import { useState, useEffect } from "react";
 
+// Disable static generation since we use client-side features
+export const dynamic = 'force-dynamic';
+
 export default function Dashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -15,7 +18,10 @@ export default function Dashboard() {
   });
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    
     const handleStorageChange = () => {
+      if (typeof window === 'undefined') return;
       const saved = localStorage.getItem('sidebarOpen');
       setSidebarOpen(saved !== null ? saved === 'true' : true);
     };
